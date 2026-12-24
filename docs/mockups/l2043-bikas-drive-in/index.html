@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bikas Drive In | Local food / dining in Taylors, SC</title>
+  <style>
+    :root {
+      --primary: #7f1d1d;
+      --accent: #b45309;
+      --bg: #fdfaf6;
+      --tint: #fef3c7;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --white: #ffffff;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .preview-bar {
+      background: #111827;
+      color: #e5e7eb;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 8px 16px;
+    }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: var(--white);
+      padding: 64px 20px;
+    }
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      max-width: 760px;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      max-width: 660px;
+      opacity: 0.95;
+      margin-bottom: 26px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.98rem;
+    }
+    .btn-primary {
+      background: var(--white);
+      color: var(--primary);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.14);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 52px 20px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .info-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .info-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .cta-box {
+      background: var(--tint);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .cta-box h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .cta-box p {
+      color: var(--text);
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+    .cta-box .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer p + p { margin-top: 6px; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">Preview site prepared by Payneless Services for Bikas Drive In</div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">Bikas Drive In</a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="hero-inner">
+        <span class="badge">Local food / dining &middot; Taylors, SC</span>
+        <h1>Bikas Drive In</h1>
+        <p>Local local food / dining serving Taylors, SC and nearby communities. Reach out directly by phone or email for availability and estimates.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="tel:8642466009">Call (864) 246-6009</a>
+          <a class="btn btn-secondary" href="mailto:bikasdrivein@gmail.com">Send an Email</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <h2>What We Help With</h2>
+      <p class="sub">Straightforward local local food / dining tailored to homes and customers in Taylors, SC.</p>
+      <div class="grid">
+        <div class="card"><div class="dot"></div><p>Fresh local menu favorites</p></div>
+        <div class="card"><div class="dot"></div><p>Takeout &amp; local orders</p></div>
+        <div class="card"><div class="dot"></div><p>Catering &amp; group inquiries</p></div>
+        <div class="card"><div class="dot"></div><p>Hours &amp; location info</p></div>
+      </div>
+    </section>
+
+    <section id="about" style="padding-top: 12px;">
+      <div class="two-col">
+        <div class="info-box">
+          <h2>About Bikas Drive In</h2>
+          <p style="margin-top: 10px; color: var(--muted);">Locally owned local food / dining business in Taylors, SC.</p>
+        </div>
+        <div class="cta-box" id="contact">
+          <h3>Get in Touch</h3>
+          <p>Have a question or want to schedule service in Taylors, SC? Contact Bikas Drive In directly:</p>
+          <ul class="info-list">
+          <li><strong>Phone:</strong> <a href="tel:8642466009">(864) 246-6009</a></li>
+          <li><strong>Email:</strong> <a href="mailto:bikasdrivein@gmail.com">bikasdrivein@gmail.com</a></li>
+          <li><strong>Address:</strong> 2818 Wade Hampton Blvd, Taylors, SC</li>
+          <li><strong>Weekend Hours:</strong> Saturday 6:30 AM–11:00 PM; Sunday Closed</li>
+          </ul>
+          <div style="margin-top: 18px;">
+            <a class="btn btn-primary" href="mailto:bikasdrivein@gmail.com?subject=Service%20Inquiry%20-%20Bikas%20Drive%20In">Email Bikas Drive In</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bikas Drive In &middot; Taylors, SC</p>
+    <p>Preview site prepared by Payneless Services using publicly listed business details.</p>
+  </footer>
+</body>
+</html>
